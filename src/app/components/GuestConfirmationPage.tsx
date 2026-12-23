@@ -588,6 +588,9 @@ export function GuestConfirmationPage() {
           <p className="font-serif italic text-secondary-text opacity-70 text-lg">
             Hello, <strong className="text-primary-text not-italic">{guest?.firstName}</strong>! Please review and confirm your details below.
           </p>
+          <p className="mt-4 inline-block bg-accent-terracotta/10 text-accent-terracotta border border-accent-terracotta/20 rounded-full px-5 py-1.5 text-xs uppercase tracking-[0.2em] font-bold">
+            Please submit by February 26th, 2027
+          </p>
         </div>
       </div>
 

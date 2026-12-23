@@ -168,7 +168,7 @@ export const sendConfirmationLinkEmail = async (rsvpData: Partial<RsvpData>): Pr
         As we finalize all the arrangements, we need to confirm a few last details with you, including your travel plans, transportation needs, and any updates to your dietary requirements.
       </p>
       <p style="font-size: 16px; color: #515C4C; line-height: 1.8;">
-        This will only take a few minutes. Your information is already filled in, so you simply need to review and confirm.
+        This will only take a few minutes. Your information is already filled in, so you simply need to review and confirm by <strong style="color: #B3724C;">February 26th, 2027</strong>.
       </p>
 
       <!-- CTA Button -->
