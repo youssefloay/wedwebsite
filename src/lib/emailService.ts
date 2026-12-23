@@ -165,10 +165,10 @@ export const sendConfirmationLinkEmail = async (rsvpData: Partial<RsvpData>): Pr
       </p>
       <p style="font-size: 16px; color: #515C4C; line-height: 1.8;">
         The big day is getting closer and we are so excited to celebrate with ${partyLine}!
-        As we finalize all the arrangements, we need to confirm a few last details with you — including your travel plans, transportation needs, and any updates to your dietary requirements.
+        As we finalize all the arrangements, we need to confirm a few last details with you, including your travel plans, transportation needs, and any updates to your dietary requirements.
       </p>
       <p style="font-size: 16px; color: #515C4C; line-height: 1.8;">
-        This will only take a few minutes. Your information is already pre-filled, so you simply need to review and confirm.
+        This will only take a few minutes. Your information is already filled in, so you simply need to review and confirm.
       </p>
 
       <!-- CTA Button -->
@@ -188,7 +188,7 @@ export const sendConfirmationLinkEmail = async (rsvpData: Partial<RsvpData>): Pr
           <li>Confirm your RSVP &amp; party details</li>
           <li>Confirm or update your accommodation</li>
           <li>Share your arrival &amp; departure information</li>
-          <li>Let us know if you need airport or wedding-day transportation</li>
+          <li>Let us know if you need airport or wedding day transportation</li>
           <li>Confirm any dietary requirements</li>
         </ul>
       </div>

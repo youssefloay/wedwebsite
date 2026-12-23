@@ -520,7 +520,7 @@ export function GuestConfirmationPage() {
           <AlertTriangle className="text-amber-500 mx-auto mb-6" size={56} />
           <h1 className="text-3xl font-serif italic text-primary-text mb-4">Something went wrong</h1>
           <p className="font-serif italic text-secondary-text text-lg leading-relaxed mb-6">
-            We couldn't load your details — this is usually a temporary network issue.
+            We couldn't load your details. This is usually a temporary network issue.
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -583,7 +583,7 @@ export function GuestConfirmationPage() {
       {/* Header */}
       <div className="bg-white border-b border-accent-terracotta/10 shadow-sm">
         <div className="max-w-3xl mx-auto px-6 py-8 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-accent-terracotta font-bold mb-3">Lama & Álvaro — April 17, 2027</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-accent-terracotta font-bold mb-3">Lama & Álvaro, April 17, 2027</p>
           <h1 className="text-4xl md:text-5xl font-serif italic text-primary-text mb-2">Final Confirmation</h1>
           <p className="font-serif italic text-secondary-text opacity-70 text-lg">
             Hello, <strong className="text-primary-text not-italic">{guest?.firstName}</strong>! Please review and confirm your details below.
@@ -601,14 +601,14 @@ export function GuestConfirmationPage() {
               ? ` for ${guest.guests} guests`
               : ' for yourself'}
             {guest?.guestNames && guest.guestNames.length > 0
-              ? ` — including ${guest.guestNames.map(g => g.firstName).join(', ')}`
+              ? `, including ${guest.guestNames.map(g => g.firstName).join(', ')}`
               : ''
             }.
           </InfoBox>
           <p className="text-xs uppercase tracking-[0.2em] text-accent-terracotta font-bold mb-2">Has anything changed since your original RSVP?</p>
           <RadioGroup
             name="rsvpChange"
-            options={['No, everything is still correct', 'Yes, my attendance has changed', 'Yes, my plus-one has changed', 'Yes, another detail has changed']}
+            options={['No, everything is still correct', 'Yes, my attendance has changed', 'Yes, my plus one has changed', 'Yes, another detail has changed']}
             value={rsvpChange}
             onChange={setRsvpChange}
           />
@@ -618,7 +618,7 @@ export function GuestConfirmationPage() {
                 label="Please describe what has changed"
                 value={rsvpChangeNote}
                 onChange={setRsvpChangeNote}
-                placeholder="e.g. My partner can no longer attend / I am now coming with a different plus-one..."
+                placeholder="e.g. My partner can no longer attend / I am now coming with a different plus one..."
               />
             </div>
           )}
@@ -630,7 +630,7 @@ export function GuestConfirmationPage() {
             <>
               <InfoBox>
                 We currently have you booked at <strong>Castillo de Monda</strong>
-                {guest?.stayDuration ? ` — ${guest.stayDuration}` : ''}.
+                {guest?.stayDuration ? ` (${guest.stayDuration})` : ''}.
                 {guest?.roomPreference ? ` Room type: ${guest.roomPreference}.` : ''}
               </InfoBox>
               
@@ -694,10 +694,15 @@ export function GuestConfirmationPage() {
           <RadioGroup name="arrivalMethod" options={['Plane', 'Car', 'Other']} value={arrivalMethod} onChange={setArrivalMethod} />
           <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             <InputField label="Arrival Date" value={arrivalDate} onChange={setArrivalDate} type="date" />
-            <InputField label="Approximate Arrival Time" value={arrivalTime} onChange={setArrivalTime} placeholder="e.g. 14:30" />
+            <InputField
+              label={arrivalMethod === 'Plane' ? 'Landing Time' : 'Approximate Arrival Time'}
+              value={arrivalTime}
+              onChange={setArrivalTime}
+              placeholder="e.g. 14:30"
+            />
           </div>
           {arrivalMethod === 'Plane' && (
-            <InputField label="Flight Number (optional — if already booked)" value={flightIn} onChange={setFlightIn} placeholder="e.g. VY1234" />
+            <InputField label="Flight Number (optional, if already booked)" value={flightIn} onChange={setFlightIn} placeholder="e.g. VY1234" />
           )}
 
           {/* Airport Transfer Logic */}
@@ -707,6 +712,24 @@ export function GuestConfirmationPage() {
               <p className="font-serif italic text-secondary-text mb-4">
                 Since you are staying at Castillo de Monda, we may be able to arrange transportation from Málaga Airport to Castillo de Monda.
               </p>
+              <div className="bg-white/70 border border-indigo-100 rounded-xl p-4 mb-4 text-sm text-secondary-text">
+                <p className="font-serif italic text-primary-text mb-2">
+                  Please note that transfers are at your own cost, depending on the vehicle and number of people:
+                </p>
+                <div className="space-y-1.5 mb-2 font-serif">
+                  <div className="flex justify-between border-b border-indigo-100/80 pb-1">
+                    <span>Executive Car</span>
+                    <span className="font-semibold text-primary-text">€95</span>
+                  </div>
+                  <div className="flex justify-between pb-1">
+                    <span>Private Van (7 guests)</span>
+                    <span className="font-semibold text-primary-text">€150 to €160</span>
+                  </div>
+                </div>
+                <p className="text-xs font-serif italic opacity-80">
+                  *We can help coordinate shared transfers to split costs among guests, though this is not guaranteed.
+                </p>
+              </div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent-terracotta font-bold mb-2">Would you like to be considered for an airport transfer to Castillo de Monda?</p>
               <RadioGroup name="airportTransferIn" options={['Yes', 'No', 'Not sure yet']} value={airportTransferIn} onChange={setAirportTransferIn} />
               {airportTransferIn === 'Yes' && (
@@ -727,9 +750,10 @@ export function GuestConfirmationPage() {
 
         {/* ─── SECTION 4: WEDDING-DAY TRANSPORT / TAXI (non-castle only) ─── */}
         {!isAtCastle && (
-          <SectionCard title="Wedding-Day Transportation & Taxi" icon={<Car size={20} />}>
+          <SectionCard title="Wedding Day Transportation & Taxi" icon={<Car size={20} />}>
             <p className="font-serif italic text-secondary-text mb-5 leading-relaxed">
               We are organizing group shuttle / taxi transport between guest accommodations and Castillo de Monda for the wedding day.
+              Please note that this transport is at your own cost, depending on the number of people. We can help coordinate shared rides to split costs among guests, though this is not guaranteed.
             </p>
             
             <div className="mb-6">
@@ -754,10 +778,15 @@ export function GuestConfirmationPage() {
           <RadioGroup name="departureMethod" options={['Plane', 'Car', 'Other']} value={departureMethod} onChange={setDepartureMethod} />
           <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             <InputField label="Departure Date" value={departureDate} onChange={setDepartureDate} type="date" />
-            <InputField label="Approximate Departure Time" value={departureTime} onChange={setDepartureTime} placeholder="e.g. 18:00" />
+            <InputField
+              label={departureMethod === 'Plane' ? 'Taking Off Time' : 'Approximate Departure Time'}
+              value={departureTime}
+              onChange={setDepartureTime}
+              placeholder="e.g. 18:00"
+            />
           </div>
           {departureMethod === 'Plane' && (
-            <InputField label="Flight Number (optional — if already booked)" value={flightOut} onChange={setFlightOut} placeholder="e.g. VY1235" />
+            <InputField label="Flight Number (optional, if already booked)" value={flightOut} onChange={setFlightOut} placeholder="e.g. VY1235" />
           )}
 
           {/* Return transfer (castle only) */}
@@ -767,6 +796,24 @@ export function GuestConfirmationPage() {
               <p className="font-serif italic text-secondary-text mb-4">
                 Would you like to be considered for transportation from Castillo de Monda to Málaga Airport?
               </p>
+              <div className="bg-white/70 border border-indigo-100 rounded-xl p-4 mb-4 text-sm text-secondary-text">
+                <p className="font-serif italic text-primary-text mb-2">
+                  Please note that transfers are at your own cost, depending on the vehicle and number of people:
+                </p>
+                <div className="space-y-1.5 mb-2 font-serif">
+                  <div className="flex justify-between border-b border-indigo-100/80 pb-1">
+                    <span>Executive Car</span>
+                    <span className="font-semibold text-primary-text">€95</span>
+                  </div>
+                  <div className="flex justify-between pb-1">
+                    <span>Private Van (7 guests)</span>
+                    <span className="font-semibold text-primary-text">€150 to €160</span>
+                  </div>
+                </div>
+                <p className="text-xs font-serif italic opacity-80">
+                  *We can help coordinate shared transfers to split costs among guests, though this is not guaranteed.
+                </p>
+              </div>
               <RadioGroup name="airportTransferOut" options={['Yes', 'No', 'Not sure yet']} value={airportTransferOut} onChange={setAirportTransferOut} />
               {airportTransferOut === 'Yes' && (
                 <div className="mt-4">
